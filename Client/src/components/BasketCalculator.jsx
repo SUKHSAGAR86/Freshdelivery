@@ -69,7 +69,7 @@ export default function BasketCalculator({ onOpenDownload, showToast }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
           <div>
             <span className="eyebrow">Build Your Daily Basket</span>
-            <h2>Customize your items & view your monthly budget.</h2>
+            <h2>Customize your items &amp; view your monthly budget.</h2>
             <p className="lead">
               Tap + and − to adjust daily quantities. Your estimated 30-day bill calculates instantly with zero hidden fees.
             </p>
@@ -115,12 +115,16 @@ export default function BasketCalculator({ onOpenDownload, showToast }) {
           <div className="card items-list">
             {filteredItems.map((item) => (
               <div className="basket-row" key={item.id}>
-                <div className="item-emoji">{item.e}</div>
+                {/* Real food image */}
+                <div className="item-img-wrap">
+                  <img src={item.img} alt={item.n} className="item-real-img" />
+                </div>
                 <div className="item-info">
                   <b>{item.n}</b>
                   <small>
                     {item.u} · {fmt(item.p)} / day
                   </small>
+                  <span className="item-desc">{item.desc}</span>
                 </div>
                 <div className="qty-control">
                   <button

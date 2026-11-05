@@ -7,7 +7,7 @@ export default function Footer({ onOpenVendorModal }) {
       <div className="wrap footer-wrap">
         <a className="logo" href="#top" style={{ fontSize: '20px' }}>
           <div className="logo-badge" style={{ width: '30px', height: '30px', fontSize: '16px' }}>
-            R
+            FD
           </div>
           <span>FreshDelivery</span>
         </a>
@@ -29,7 +29,7 @@ export default function Footer({ onOpenVendorModal }) {
         </div>
 
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-          © 2026 FreshDelivery Technologies Pvt Ltd. Crafted with <Heart size={14} color="#e53e3e" fill="#e53e3e" /> for Delhi/NCR.
+          © 2026 FreshDelivery Crafted with <Heart size={14} color="#e53e3e" fill="#e53e3e" /> for Raipur Chhattisgarh.
         </span>
       </div>
     </footer>

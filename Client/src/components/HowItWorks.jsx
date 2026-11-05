@@ -2,6 +2,12 @@ import React, { useState } from 'react';
 import { STEPS, VERIFIED_PINCODES } from '../data/mockData';
 import { Search, MapPin, CheckCircle, Store, Clock } from 'lucide-react';
 
+const STEP_IMAGES = [
+  'https://img.freepik.com/premium-vector/hand-holds-smartphone-with-city-map-gps-navigator-smartphone-screen-mobile-navigation-concept-vector-illustration_276184-129.jpg', // choose area
+  'https://th.bing.com/th/id/OIP.l5V_B0HO1tJdTbZB-mFLxwHaFj?w=249&h=187&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3', // basket
+  'https://smallbizclub.com/wp-content/uploads/2020/12/bigstock-Delivery-Company-Worker-Holdin-348001876.jpg', // delivery
+];
+
 export default function HowItWorks({ onPincodeFound, showToast }) {
   const [inputPincode, setInputPincode] = useState('');
   const [searchResult, setSearchResult] = useState(null);
@@ -45,16 +51,21 @@ export default function HowItWorks({ onPincodeFound, showToast }) {
         <h2>Just 3 Simple Steps.</h2>
         <p className="lead">Setup takes under 2 minutes. After that, your morning essentials arrive automatically.</p>
 
-        {/* 3 Steps Grid */}
+        {/* 3 Steps Grid with images */}
         <div className="steps-grid">
-          {STEPS.map((s) => (
+          {STEPS.map((s, idx) => (
             <div className="card card-lift step-card" key={s.step}>
-              <div className="step-number">{s.step}</div>
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-              <div className="step-tip">
-                <CheckCircle size={15} />
-                <span>{s.tip}</span>
+              <div className="step-img-wrap">
+                <img src={STEP_IMAGES[idx]} alt={s.title} className="step-img" />
+                <div className="step-number-over">{s.step}</div>
+              </div>
+              <div className="step-body">
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+                <div className="step-tip">
+                  <CheckCircle size={15} />
+                  <span>{s.tip}</span>
+                </div>
               </div>
             </div>
           ))}
@@ -76,7 +87,7 @@ export default function HowItWorks({ onPincodeFound, showToast }) {
               maxLength={6}
               value={inputPincode}
               onChange={(e) => setInputPincode(e.target.value.replace(/\D/g, ''))}
-              placeholder="Enter 6-digit pincode (e.g. 110075)"
+              placeholder="Enter 6-digit pincode (e.g. 492010)"
               className="pincode-input"
             />
             <button type="submit" className="btn sm">

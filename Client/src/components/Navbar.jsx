@@ -17,7 +17,7 @@ export default function Navbar({ onOpenDownload, onOpenPincode, selectedArea }) 
     <nav className="navbar">
       <div className="wrap nav-wrap">
         <a className="logo" href="#top">
-          <div className="logo-badge">R</div>
+          <div className="logo-badge">FD</div>
           <span>FreshDelivery</span>
         </a>
 
